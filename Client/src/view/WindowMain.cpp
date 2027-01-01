@@ -66,9 +66,10 @@ void WindowMain::show_tracking_data(ConfigData conf)
 
 void WindowMain::connect_presenter(IPresenter* presenter)
 {
-	if (presenter != NULL)
+	if (presenter != NULL && this->presenter == nullptr)
 	{
 		this->presenter = presenter;
+		conf_win->connect_presenter(presenter);
 	}
 }
 
@@ -86,7 +87,7 @@ void WindowMain::set_tracking_mode(bool is_tracking)
 
 		// Remove background from label
 		tracking_frame->setPixmap(QPixmap());
-		tracking_frame->setText("No video input");
+		tracking_frame->setText("Tracking stopped.");
 	}
 
 	btn_config->setDisabled(is_tracking);
@@ -201,4 +202,9 @@ void WindowMain::set_shortcuts(bool enabled)
 		delete this->toggle_tracking_shortcut;
 		this->toggle_tracking_shortcut = nullptr;
 	}
+}
+
+IView* WindowMain::get_calibration_window()
+{
+	return conf_win->get_calibration_window();
 }
